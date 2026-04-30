@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ro" data-i18n-page="dashboard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bokit - Dashboard</title>
+  <meta name="description" content="Dashboard Bokit afișat după autentificare." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../bokit-logo.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="../i18n.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="Bokit dashboard">
+        <img src="../bokit-mark.png" alt="" onerror="this.src='../bokit-logo.png'" />
+        <span>
+          <strong>BOKIT</strong>
+          <small data-i18n="dashboard.brandSub">app dashboard</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="Navigare dashboard" data-i18n-aria="dashboard.navAria">
+        <a class="is-active" href="dashboard.html" data-i18n="dashboard.overview">Overview</a>
+        <a href="#">Personal</a>
+        <a href="#" data-i18n="dashboard.bookings">Rezervări</a>
+        <a href="#">Business</a>
+        <a href="#">Event</a>
+      </nav>
+    </aside>
+
+    <section class="dashboard-main">
+      <header class="topbar">
+        <div>
+          <p class="kicker" data-i18n="dashboard.kicker">Cont Bokit</p>
+          <h1 data-i18n="dashboard.title">Bine ai venit în spațiul tău.</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="lang-toggle" type="button" id="dashboard-lang" data-lang-toggle>RO/EN</button>
+          <button class="logout-btn" type="button" id="logout-btn" data-i18n="dashboard.logout">Deconectare</button>
+        </div>
+      </header>
+
+      <div class="alert" id="dashboard-alert" hidden></div>
+
+      <section class="profile-card">
+        <div class="avatar" id="profile-avatar">B</div>
+        <div class="profile-info">
+          <span class="profile-label" data-i18n="dashboard.profileLabel">Profil utilizator</span>
+          <h2 id="profile-name" data-i18n="dashboard.loading">Se încarcă...</h2>
+          <p id="profile-email">-</p>
+        </div>
+        <div class="profile-meta">
+          <span data-i18n="dashboard.startModule">Modul start</span>
+          <strong id="profile-module">-</strong>
+        </div>
+      </section>
+
+      <section class="cards-grid">
+        <article class="stat-card">
+          <span data-i18n="dashboard.accountStatus">Stare cont</span>
+          <strong id="profile-status" data-i18n="dashboard.active">Activ</strong>
+          <p data-i18n="dashboard.validSession">Sesiune validă prin Supabase Auth.</p>
+        </article>
+        <article class="stat-card">
+          <span data-i18n="dashboard.bookingsTitle">Rezervări</span>
+          <strong data-i18n="dashboard.demo">Demo</strong>
+          <p data-i18n="dashboard.bookingsText">Următorul pas: business-uri, servicii și rezervări reale.</p>
+        </article>
+        <article class="stat-card">
+          <span data-i18n="dashboard.ecosystem">Ecosistem</span>
+          <strong data-i18n="dashboard.ready">Ready</strong>
+          <p data-i18n="dashboard.ecosystemText">Personal, Rezervări, Business, Event și Custom.</p>
+        </article>
+      </section>
+
+      <section class="next-card">
+        <p class="kicker" data-i18n="dashboard.nextKicker">Următorul nivel</p>
+        <h2 data-i18n="dashboard.nextTitle">După autentificare, construim onboarding-ul.</h2>
+        <p data-i18n="dashboard.nextText">De aici userul trebuie să aleagă ce creează: cont personal, business cu link public, eveniment sau flux custom. Dashboard-ul este protejat: dacă nu există sesiune, te întoarce automat la login.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="dashboard.js" defer></script>
+</body>
+</html>

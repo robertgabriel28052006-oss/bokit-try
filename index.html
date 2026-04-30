@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ro" data-i18n-page="auth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bokit - Contul tău</title>
+  <meta name="description" content="Creează cont Bokit sau intră în ecosistemul tău pentru organizare, rezervări, business, echipe și evenimente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/bokit-logo.png" />
+  <script>if (sessionStorage.getItem("bokit-auth-transition") === "1") document.documentElement.classList.add("from-landing");</script>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-form-side" aria-label="Autentificare Bokit" data-i18n-aria="auth.aria">
+      <button class="auth-lang-toggle" id="auth-lang-toggle" data-lang-toggle type="button" aria-label="Switch language">RO/EN</button>
+      <a class="back-link" href="../index.html" aria-label="Înapoi la bokit.ro" data-i18n-aria="common.backToSite">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="common.backToSite">Înapoi la bokit.ro</span>
+      </a>
+
+      <a class="brand" href="../index.html" aria-label="Bokit">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/bokit-logo.png" alt="" onerror="this.style.display='none'; this.parentElement.dataset.fallback='B'" />
+        </span>
+        <span>
+          <strong>BOKIT</strong>
+          <span data-i18n="common.bokitTagline">booking & organizare</span>
+        </span>
+      </a>
+
+      <div class="auth-card">
+        <p class="auth-kicker" id="auth-kicker" data-i18n="auth.authKickerSignup">Cont Bokit</p>
+        <h1 id="auth-title" data-i18n="auth.titleSignup">Un singur cont pentru tot ce organizezi.</h1>
+        <p class="auth-subtitle" id="auth-subtitle" data-i18n="auth.subtitleSignup">
+          Începi gratuit cu Bokit Personal și activezi modulele potrivite când ai nevoie de rezervări, echipe sau evenimente.
+        </p>
+
+        <div class="mode-switch" role="tablist" aria-label="Alege acțiunea" data-i18n-aria="auth.modeAria">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-mode="signup" data-i18n="auth.tabSignup">Creează cont</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="login" data-i18n="auth.tabLogin">Intră în cont</button>
+        </div>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <div class="form-alert" id="form-alert" role="status" aria-live="polite"></div>
+
+          <label class="name-field" for="full-name">
+            <span data-i18n="auth.fullName">Nume complet</span>
+            <input id="full-name" name="fullName" type="text" placeholder="Ghiță Robert" data-i18n-placeholder="common.fullNamePlaceholder" autocomplete="name" required />
+          </label>
+
+          <label for="email">
+            <span data-i18n="auth.email">Email</span>
+            <input id="email" name="email" type="email" placeholder="nume@exemplu.ro" data-i18n-placeholder="common.emailPlaceholder" autocomplete="email" required />
+          </label>
+
+          <label for="password">
+            <span data-i18n="auth.password">Parolă</span>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" placeholder="Minimum 8 caractere" data-i18n-placeholder="common.passwordMin" autocomplete="new-password" minlength="8" required />
+              <button class="password-toggle" type="button" aria-label="Arată parola" data-i18n-aria="common.showPassword" data-password-toggle data-i18n="common.showPassword">Arată</button>
+            </div>
+          </label>
+
+          <div class="login-helper" id="login-helper">
+            <label class="remember-me" for="remember">
+              <input id="remember" name="remember" type="checkbox" />
+              <span data-i18n="auth.remember">Ține-mă minte</span>
+            </label>
+            <a href="#reset" id="forgot-link" data-i18n="auth.forgot">Ai uitat parola?</a>
+          </div>
+
+          <div class="account-type" id="account-type">
+            <div class="account-type-title" data-i18n="auth.accountTypeTitle">Alege cum vrei să începi</div>
+            <div class="account-options" role="radiogroup" aria-label="Tip cont Bokit" data-i18n-aria="auth.accountTypeAria">
+              <button class="account-option is-selected" type="button" role="radio" aria-checked="true" data-module="personal">
+                <strong data-i18n="auth.modulePersonal">Personal</strong>
+                <span data-i18n="auth.modulePersonalText">Task-uri, calendar și rezervările tale</span>
+              </button>
+              <button class="account-option" type="button" role="radio" aria-checked="false" data-module="business">
+                <strong data-i18n="auth.moduleBusiness">Business</strong>
+                <span data-i18n="auth.moduleBusinessText">Rezervări, clienți și echipe</span>
+              </button>
+              <button class="account-option" type="button" role="radio" aria-checked="false" data-module="event">
+                <strong data-i18n="auth.moduleEvent">Event</strong>
+                <span data-i18n="auth.moduleEventText">Staff, zone și check-in live</span>
+              </button>
+              <button class="account-option" type="button" role="radio" aria-checked="false" data-module="custom">
+                <strong data-i18n="auth.moduleCustom">Nu știu încă</strong>
+                <span data-i18n="auth.moduleCustomText">Începi simplu și alegi după</span>
+              </button>
+            </div>
+            <input id="selected-module" name="selectedModule" type="hidden" value="personal" />
+          </div>
+
+          <label class="newsletter-field" for="newsletter">
+            <input id="newsletter" name="newsletter" type="checkbox" />
+            <span data-i18n="auth.newsletter">Vreau să primesc noutăți despre lansarea Bokit și modulele noi.</span>
+          </label>
+
+          <button class="submit-btn" type="submit" id="submit-btn" data-i18n="auth.submitSignup">Creează cont gratuit</button>
+
+          <p class="legal-copy" id="legal-copy" data-i18n-html="auth.legalHtml">
+            Prin crearea contului confirmi că ai citit
+            <a href="#terms">Termenii</a> și <a href="#privacy">Politica de confidențialitate</a>.
+          </p>
+
+          <p class="microcopy" id="microcopy" data-i18n="auth.microSignup">
+            Bokit Personal este gratuit și inclus automat în fiecare cont.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="preview-side" aria-label="Preview ecosistem Bokit">
+      <div class="preview-content">
+        <p class="preview-label" data-i18n="auth.previewLabel">Preview ecosistem</p>
+
+        <div class="dashboard" aria-label="Preview dashboard Bokit">
+          <div class="dashboard-top">
+            <div>
+              <div class="dashboard-title" data-i18n="auth.commandCenter">Bokit Command Center</div>
+              <div class="dashboard-url">app.bokit.ro/account</div>
+            </div>
+            <div class="live-badge" id="live-badge">ready</div>
+          </div>
+
+          <div class="module-grid">
+            <button class="module-card is-active" type="button" data-preview="personal">
+              <span class="module-icon">P</span>
+              <strong>Personal</strong>
+              <span data-i18n="auth.previewPersonal">Calendar, task-uri și organizare zilnică.</span>
+            </button>
+            <button class="module-card" type="button" data-preview="business">
+              <span class="module-icon">B</span>
+              <strong>Business</strong>
+              <span data-i18n="auth.previewBusiness">Rezervări, dashboard, echipă și statistici.</span>
+            </button>
+            <button class="module-card" type="button" data-preview="event">
+              <span class="module-icon">E</span>
+              <strong>Event</strong>
+              <span data-i18n="auth.previewEvent">Staff, ture, zone și check-in pentru evenimente.</span>
+            </button>
+            <button class="module-card" type="button" data-preview="custom">
+              <span class="module-icon">C</span>
+              <strong>Custom</strong>
+              <span data-i18n="auth.previewCustom">Fluxuri și module combinate pentru proiecte speciale.</span>
+            </button>
+          </div>
+
+          <div class="flow-strip">
+            <div class="flow-item">
+              <strong>1</strong>
+              <span data-i18n="auth.flowAccount">cont unic</span>
+            </div>
+            <div class="flow-item">
+              <strong>4</strong>
+              <span data-i18n="auth.flowModules">module</span>
+            </div>
+            <div class="flow-item">
+              <strong>Free</strong>
+              <span data-i18n="auth.flowStart">start personal</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="quote" id="preview-copy" data-i18n="auth.previewCopyPersonal">
+          Începi cu partea personală, apoi activezi modulele Bokit potrivite pentru business, echipă sau eveniment.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="auth-exit-transition" id="auth-exit-transition" aria-hidden="true">
+    <div class="auth-exit-card">
+      <img src="assets/bokit-logo.png" alt="" onerror="this.style.display='none'">
+      <strong data-i18n="auth.exitTitle">Înapoi la bokit.ro</strong>
+      <span data-i18n="auth.exitText">Revenim la prezentarea platformei</span>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="../i18n.js" defer></script>
+  <script src="auth.js" defer></script>
+</body>
+</html>
